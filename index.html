@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Game Clab؛ معرفی بازی‌ها، مشخصات، راهنمای نصب و نظرات کاربران.">
+<meta name="theme-color" content="#11152a">
+<title>Game Clab | دنیای بازی‌ها</title>
+<style>
+:root{--bg:#0d1020;--panel:#171c32;--text:#f4f5ff;--muted:#aeb5d0;--accent:#8b5cf6;--cyan:#22d3ee;--line:#303854}
+[data-theme="light"]{--bg:#f4f6fc;--panel:#fff;--text:#171a2b;--muted:#626b84;--accent:#7042dc;--cyan:#008ba5;--line:#dce1ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}.wrap{max-width:1050px;margin:auto;padding:16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:23px;font-weight:bold}.brand b{color:var(--cyan)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:9px 13px;background:var(--accent);color:white}
+.ghost{background:var(--panel);border:1px solid var(--line);color:var(--text)}.menu{position:relative}.drop{display:none;position:absolute;left:0;top:45px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px;min-width:230px;box-shadow:0 12px 30px #0005}.drop.show{display:grid;gap:8px}.drop button{text-align:right}
+.hero{padding:38px 22px;background:linear-gradient(120deg,#211747,#102b3c);border-radius:22px;margin-top:22px}.hero h1{font-size:clamp(25px,5vw,40px);margin:0 0 8px}.hero p{color:#e0e5fa;max-width:650px}
+.search{display:flex;gap:8px;max-width:620px}.search input{flex:1;min-width:0}.field{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);margin:5px 0 12px}
+h2{margin:26px 0 12px}.muted{color:var(--muted)}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:20px;padding:6px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}.cover{height:110px;border-radius:12px;background:linear-gradient(135deg,#402c78,#087c91);display:grid;place-items:center;font-size:30px;font-weight:bold;color:white}
+.card h3{margin:10px 0 2px}.card p{color:var(--muted);font-size:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+section.panel{margin-top:24px;padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.hidden{display:none!important}.stars{color:#f5b942;letter-spacing:2px}.small{font-size:12px;color:var(--muted)}
+footer{padding:35px 16px;text-align:center;color:var(--muted)}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;max-width:520px;width:calc(100% - 28px)}dialog::backdrop{background:#0009}
+@media(max-width:600px){.wrap{padding:12px}.hero{padding:26px 16px}.search{flex-direction:column}.top .brand{font-size:19px}}
+</style></head>
+<body>
+<header><div class="wrap top"><div class="brand">🎮 Game <b>Clab</b></div>
+<div class="menu"><button class="ghost" id="menuBtn" aria-label="منو">⋮</button><div class="drop" id="drop">
+<button class="ghost" id="settingsBtn">⚙️ تنظیمات</button>
+<button class="ghost hidden" id="addGameMenuBtn">🎮 افزودن بازی</button>
+<button class="ghost hidden" id="subBtn">➕ افزودن اشتراک برای کاربران</button>
+<button class="ghost hidden" id="deleteSiteBtn">🗑 حذف سایت</button>
+<button class="ghost hidden" id="adminBtn">🛠 پنل مدیریت</button>
+<button class="ghost hidden" id="logoutBtn">خروج مدیر</button>
+<button class="ghost" id="loginBtn">ورود مدیر</button>
+</div></div></div></header>
+<main class="wrap">
+<div class="hero"><h1>دنیای بازی‌ها، یک‌جا در Game Clab</h1><p>معرفی بازی‌ها، مشخصات، راهنمای نصب و تجربه‌های کاربران. ساده، سریع و فارسی.</p>
+<div class="search"><input class="field" id="search" placeholder="اسم بازی را جست‌وجو کن..."><button id="searchBtn">جست‌وجو</button></div></div>
+<div class="chips"><button class="chip" data-cat="همه">همه بازی‌ها</button><button class="chip" data-cat="اندروید">اندروید</button><button class="chip" data-cat="ماجراجویی">ماجراجویی</button><button class="chip" data-cat="ورزشی">ورزشی</button><button class="chip" data-cat="ماشین">ماشین و مسابقه</button></div>
+<h2>بازی‌های منتشرشده</h2><div class="grid" id="games"></div>
+<section class="panel"><h2>ارتباط با مدیر</h2><p class="muted">سؤال یا گزارش مشکل داری؟ پیامت را برای مدیر بفرست.</p>
+<input class="field" id="contactName" placeholder="نام (اختیاری)"><textarea class="field" id="contactMsg" rows="3" placeholder="پیامت..."></textarea><button id="sendContact">ارسال پیام</button><p class="small" id="contactStatus"></p></section>
+<section class="panel hidden" id="adminPanel"><h2>پنل مدیریت</h2><p class="muted">این نسخه پیش‌نمایش است. ورود نمایشی است و هنوز حساب امن یا پایگاه داده ندارد.</p>
+<input class="field" id="gameName" placeholder="نام بازی"><input class="field" id="gamePlatform" placeholder="پلتفرم (مثلاً اندروید)"><textarea class="field" id="gameDesc" rows="2" placeholder="توضیحات و راهنمای نصب"></textarea><button id="addGame">افزودن بازی نمایشی</button>
+<hr style="border-color:var(--line);margin:20px 0"><h3>پیام‌های کاربران</h3><div id="messages" class="muted">هنوز پیامی ثبت نشده است.</div></section>
+</main><footer>Game Clab · نسخه‌ی اولیه‌ی نمایشی</footer>
+<dialog id="settings"><h2>تنظیمات</h2><label>حالت نمایش</label><select class="field" id="theme"><option value="dark">تاریک</option><option value="light">روشن</option></select><label>زبان برنامه</label><select class="field" id="lang"><option value="fa">فارسی</option><option value="en">English (در نسخه بعدی کامل می‌شود)</option></select><button id="closeSettings">بستن</button></dialog>
+<dialog id="login"><h2>ورود مدیر</h2><p class="muted">ورود این نسخه فقط نمایشی است؛ رمز واقعی را در سایت منتشرشده نباید داخل کد مرورگر قرار داد.</p><input class="field" id="adminEmail" type="email" placeholder="ایمیل مدیر"><input class="field" id="adminPass" type="password" placeholder="رمز نمایشی"><button id="demoLogin">ورود نمایشی</button><button class="ghost" id="closeLogin">انصراف</button></dialog>
+<dialog id="subscription"><h2>افزودن اشتراک برای کاربران</h2><p class="muted">این بخش عمداً خالی و آماده‌ی توسعه در آینده است.</p><button id="closeSub">بستن</button></dialog>
+<script>
+const $=id=>document.getElementById(id);
+let games=[
+ {name:"GTA San Andreas",platform:"اندروید",cat:"اندروید",desc:"صفحه‌ی معرفی نمونه؛ اطلاعات سازگاری و لینک قانونی باید توسط مدیر تکمیل شود.",downloads:0},
+ {name:"بازی ماجراجویی نمونه",platform:"PSP",cat:"ماجراجویی",desc:"نمونه‌ی نمایشی برای نشان دادن چیدمان کارت بازی.",downloads:0},
+ {name:"بازی مسابقه‌ای نمونه",platform:"اندروید",cat:"ماشین",desc:"مشخصات، حجم و راهنمای نصب پس از بررسی اضافه می‌شوند.",downloads:0}
+],messages=[];
+function render(filter=""){const root=$("games");root.innerHTML="";games.filter(g=>(g.name+" "+g.platform+" "+g.desc).toLowerCase().includes(filter.toLowerCase())).forEach(g=>{let el=document.createElement("article");el.className="card";el.innerHTML=`<div class="cover">🎮</div><h3></h3><div class="small"></div><p></p><div class="row"><span class="stars">★★★★★</span><span class="small"> ${g.downloads} دانلود</span></div><p class="small">نظرها و امتیازدهی در نسخه‌ی بعدی فعال می‌شود.</p>`;el.querySelector("h3").textContent=g.name;el.querySelector(".small").textContent="پلتفرم: "+g.platform;el.querySelector("p").textContent=g.desc;root.appendChild(el)})}
+render();
+$("menuBtn").onclick=()=>$("drop").classList.toggle("show");
+$("settingsBtn").onclick=()=>$("settings").showModal();
+$("closeSettings").onclick=()=>$("settings").close();
+$("theme").onchange=e=>document.documentElement.dataset.theme=e.target.value;
+$("lang").onchange=e=>{if(e.target.value==="en")alert("نسخه انگلیسی در مرحله بعد اضافه می‌شود؛ فعلاً زبان فارسی فعال است.");e.target.value="fa"};
+$("loginBtn").onclick=()=>$("login").showModal();
+$("closeLogin").onclick=()=>$("login").close();
+$("demoLogin").onclick=()=>{if(!$("adminEmail").value.includes("@")||!$("adminPass").value){alert("ایمیل و رمز نمایشی را وارد کن.");return}$("login").close();$("loginBtn").classList.add("hidden");["addGameMenuBtn","subBtn","deleteSiteBtn","adminBtn","logoutBtn"].forEach(x=>$(x).classList.remove("hidden"));alert("ورود نمایشی انجام شد. این ورود امنیت واقعی ندارد.")};
+$("logoutBtn").onclick=()=>{["addGameMenuBtn","subBtn","deleteSiteBtn","adminBtn","logoutBtn"].forEach(x=>$(x).classList.add("hidden"));$("loginBtn").classList.remove("hidden");$("adminPanel").classList.add("hidden")};
+$("adminBtn").onclick=()=>$("adminPanel").classList.toggle("hidden");$("addGameMenuBtn").onclick=()=>{$("adminPanel").classList.remove("hidden");$("gameName").focus()};
+$("subBtn").onclick=()=>$("subscription").showModal();$("closeSub").onclick=()=>$("subscription").close();
+$("deleteSiteBtn").onclick=()=>{if(confirm("حذف سایت یک کار دائمی و جدی است. این نسخه فقط پیش‌نمایش است و حذف سایت آنلاین از اینجا ممکن نیست. آیا می‌خواهی راهنمای توقف/حذف نسخه آزمایشی را ببینی؟"))alert("این نسخه به سرور متصل نیست؛ هیچ سایتی حذف نشد. برای حذف واقعی باید از پنل شرکت میزبانی و با تأیید مالک اقدام شود.")};
+$("addGame").onclick=()=>{let n=$("gameName").value.trim();if(!n)return alert("نام بازی را وارد کن.");games.unshift({name:n,platform:$("gamePlatform").value||"نامشخص",cat:"همه",desc:$("gameDesc").value||"توضیحی ثبت نشده",downloads:0});render($("search").value);$("gameName").value=$("gamePlatform").value=$("gameDesc").value=""};
+$("searchBtn").onclick=()=>render($("search").value);$("search").oninput=()=>render($("search").value);
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{let c=b.dataset.cat;render(c==="همه"?"":c)});
+$("sendContact").onclick=()=>{let m=$("contactMsg").value.trim();if(!m)return alert("پیام را بنویس.");messages.push(($("contactName").value||"کاربر")+": "+m);$("messages").innerHTML=messages.map(x=>"<p></p>").join("");[...$("messages").children].forEach((p,i)=>p.textContent=messages[i]);$("contactStatus").textContent="پیام فقط در همین پیش‌نمایش ثبت شد؛ هنوز به مدیر ارسال نمی‌شود.";$("contactMsg").value=""};
+</script></body></html>
